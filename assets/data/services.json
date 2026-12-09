@@ -1,0 +1,220 @@
+{
+  "services": [
+    {
+      "id": 1,
+      "name": "Klasik Saç Kesimi",
+      "business": "Makas Berber",
+      "category": "berber",
+      "location": "Kadıköy, İstanbul",
+      "price": 350,
+      "durationMin": 30,
+      "rating": 4.7,
+      "reviewCount": 312,
+      "image": "assets/images/berber.png",
+      "description": "Makas ve makine ile klasik erkek saç kesimi. Yıkama ve şekillendirme dahil.",
+      "features": [
+        "Yıkama dahil",
+        "Şekillendirme",
+        "Sıcak havlu"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Sakal Tıraşı ve Bakım",
+      "business": "Makas Berber",
+      "category": "berber",
+      "location": "Kadıköy, İstanbul",
+      "price": 200,
+      "durationMin": 20,
+      "rating": 4.8,
+      "reviewCount": 312,
+      "image": "assets/images/sakal.png",
+      "description": "Ustura ile sakal tıraşı, sıcak havlu ve sakal yağı ile bakım.",
+      "features": [
+        "Ustura",
+        "Sıcak havlu",
+        "Sakal yağı"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Fön ve Saç Bakımı",
+      "business": "Studio Kuaför",
+      "category": "kuafor",
+      "location": "Moda, İstanbul",
+      "price": 650,
+      "durationMin": 60,
+      "rating": 4.6,
+      "reviewCount": 198,
+      "image": "assets/images/kuafor.png",
+      "description": "Profesyonel fön, keratin bakım maskesi ve uç kırığı alımı.",
+      "features": [
+        "Keratin maske",
+        "Uç alımı",
+        "Fön"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Kalıcı Oje",
+      "business": "İpek Güzellik Salonu",
+      "category": "guzellik",
+      "location": "Beşiktaş, İstanbul",
+      "price": 550,
+      "durationMin": 45,
+      "rating": 4.8,
+      "reviewCount": 205,
+      "image": "assets/images/guzellik.png",
+      "description": "Uzun süre kalıcı jel oje, tırnak şekillendirme ve kütikül bakımı.",
+      "features": [
+        "3 hafta kalıcı",
+        "Renk seçimi",
+        "Kütikül bakımı"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Cilt Bakımı",
+      "business": "İpek Güzellik Salonu",
+      "category": "guzellik",
+      "location": "Beşiktaş, İstanbul",
+      "price": 900,
+      "durationMin": 60,
+      "rating": 4.9,
+      "reviewCount": 205,
+      "image": "assets/images/cilt.png",
+      "description": "Cilt analizi, derin temizlik, peeling ve nem maskesi.",
+      "features": [
+        "Cilt analizi",
+        "Derin temizlik",
+        "Maske"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "4 Kişilik Akşam Masası",
+      "business": "Lezzet Sofrası",
+      "category": "restoran",
+      "location": "Moda, İstanbul",
+      "price": 0,
+      "durationMin": 90,
+      "rating": 4.5,
+      "reviewCount": 1280,
+      "image": "assets/images/restoran.png",
+      "description": "Ev yemekleri ve ızgara çeşitleri sunan restoranda 4 kişilik masa rezervasyonu. Ücret menüden ödenir.",
+      "features": [
+        "Cam kenarı",
+        "Çocuk sandalyesi",
+        "Otopark"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Izgara Menü",
+      "business": "Lezzet Sofrası",
+      "category": "restoran",
+      "location": "Moda, İstanbul",
+      "price": 420,
+      "durationMin": 60,
+      "rating": 4.5,
+      "reviewCount": 1280,
+      "image": "assets/images/kebap.png",
+      "description": "Adana kebap, közlenmiş sebze, pilav ve ayran ile tek kişilik menü.",
+      "features": [
+        "Adana kebap",
+        "Pilav",
+        "Ayran"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Serpme Kahvaltı (2 kişi)",
+      "business": "Bahçe Kahvaltı Evi",
+      "category": "restoran",
+      "location": "Üsküdar, İstanbul",
+      "price": 850,
+      "durationMin": 90,
+      "rating": 4.7,
+      "reviewCount": 640,
+      "image": "assets/images/kahvalti.png",
+      "description": "Hafta sonu serpme kahvaltı, sınırsız çay dahil.",
+      "features": [
+        "Sınırsız çay",
+        "Bahçe masası",
+        "2 kişilik"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "VIP PC · 3 Saat",
+      "business": "Pixel Net Cafe",
+      "category": "internet_cafe",
+      "location": "Kadıköy, İstanbul",
+      "price": 300,
+      "durationMin": 180,
+      "rating": 4.3,
+      "reviewCount": 540,
+      "image": "assets/images/internet_cafe.png",
+      "description": "RTX 4070 ekran kartlı VIP bilgisayarda 3 saatlik oturum. Açılış ücreti dahil.",
+      "features": [
+        "RTX 4070",
+        "240 Hz monitör",
+        "Açılış ücreti dahil"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "PS5 Odası · 2 Saat",
+      "business": "Pixel Net Cafe",
+      "category": "internet_cafe",
+      "location": "Kadıköy, İstanbul",
+      "price": 300,
+      "durationMin": 120,
+      "rating": 4.4,
+      "reviewCount": 540,
+      "image": "assets/images/ps5.png",
+      "description": "4 kişiye kadar özel PS5 odası, 2 kolu ve güncel oyunlar.",
+      "features": [
+        "Özel oda",
+        "4 kişiye kadar",
+        "2 kol"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Klasik Masaj · 50 dk",
+      "business": "Lotus Spa",
+      "category": "spa",
+      "location": "Şişli, İstanbul",
+      "price": 1200,
+      "durationMin": 50,
+      "rating": 4.8,
+      "reviewCount": 410,
+      "image": "assets/images/masaj.png",
+      "description": "Rahatlatıcı tüm vücut klasik masajı, aromaterapi yağları ile.",
+      "features": [
+        "Aromaterapi",
+        "Duş",
+        "Bitki çayı"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Hamam ve Kese",
+      "business": "Lotus Spa",
+      "category": "spa",
+      "location": "Şişli, İstanbul",
+      "price": 950,
+      "durationMin": 45,
+      "rating": 4.6,
+      "reviewCount": 410,
+      "image": "assets/images/spa.png",
+      "description": "Geleneksel Türk hamamı, kese ve köpük masajı.",
+      "features": [
+        "Kese",
+        "Köpük masajı",
+        "Havlu dahil"
+      ]
+    }
+  ]
+}
