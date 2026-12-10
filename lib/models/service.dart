@@ -48,17 +48,17 @@ class Service {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'business': business,
-        'category': category,
-        'location': location,
-        'price': price,
-        'durationMin': durationMin,
-        'rating': rating,
-        'reviewCount': reviewCount,
-        'image': image,
-        'description': description,
-        'features': features,
-      };
+    'id': id,
+    'name': name,
+    'business': business,
+    'category': category,
+    'location': location,
+    'price': price,
+    'durationMin': durationMin,
+    'rating': rating,
+    'reviewCount': reviewCount,
+    'image': image,
+    'description': description,
+    'features': features,
+  };
 }

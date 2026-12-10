@@ -31,7 +31,9 @@ class Cart extends ChangeNotifier {
 }
 
 class CartScope extends InheritedNotifier<Cart> {
-  const CartScope({super.key, required Cart cart, required super.child}) : super(notifier: cart);
+  const CartScope({super.key, required Cart cart, required super.child})
+    : super(notifier: cart);
 
-  static Cart of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<CartScope>()!.notifier!;
+  static Cart of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<CartScope>()!.notifier!;
 }

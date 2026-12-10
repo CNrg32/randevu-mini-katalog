@@ -33,8 +33,12 @@ class _RandevuKatalogAppState extends State<RandevuKatalogApp> {
   Route<dynamic>? _onGenerateRoute(RouteSettings settings) {
     final Widget page = switch (settings.name) {
       Routes.home => const HomeScreen(),
-      Routes.services => ServiceListScreen(initialCategory: settings.arguments as String?),
-      Routes.detail => ServiceDetailScreen(service: settings.arguments as Service),
+      Routes.services => ServiceListScreen(
+        initialCategory: settings.arguments as String?,
+      ),
+      Routes.detail => ServiceDetailScreen(
+        service: settings.arguments as Service,
+      ),
       Routes.cart => const CartScreen(),
       _ => const HomeScreen(),
     };

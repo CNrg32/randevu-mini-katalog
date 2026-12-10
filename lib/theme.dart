@@ -8,7 +8,10 @@ ThemeData buildTheme() {
     useMaterial3: true,
     colorScheme: scheme,
     scaffoldBackgroundColor: const Color(0xFFF7F7FB),
-    appBarTheme: const AppBarTheme(backgroundColor: Color(0xFFF7F7FB), scrolledUnderElevation: 0),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Color(0xFFF7F7FB),
+      scrolledUnderElevation: 0,
+    ),
     cardTheme: CardThemeData(
       elevation: 0,
       color: Colors.white,
@@ -28,7 +31,10 @@ ThemeData buildTheme() {
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: Colors.white,
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide.none,
+      ),
     ),
   );
 }
@@ -36,7 +42,10 @@ ThemeData buildTheme() {
 String formatPrice(double price) {
   if (price == 0) return 'İşletmede ödenir';
   final s = price.toStringAsFixed(0);
-  final withDots = s.replaceAllMapped(RegExp(r'(\d)(?=(\d{3})+$)'), (m) => '${m[1]}.');
+  final withDots = s.replaceAllMapped(
+    RegExp(r'(\d)(?=(\d{3})+$)'),
+    (m) => '${m[1]}.',
+  );
   return '$withDots ₺';
 }
 

@@ -21,7 +21,10 @@ class ServiceDetailScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(service.business, style: const TextStyle(fontWeight: FontWeight.w700)),
+        title: Text(
+          service.business,
+          style: const TextStyle(fontWeight: FontWeight.w700),
+        ),
         actions: const [CartButton(), SizedBox(width: 4)],
       ),
       body: ListView(
@@ -40,42 +43,88 @@ class ServiceDetailScreen extends StatelessWidget {
           const SizedBox(height: 16),
           Row(
             children: [
-              Chip(avatar: Icon(category.icon, size: 18), label: Text(category.label), visualDensity: VisualDensity.compact),
+              Chip(
+                avatar: Icon(category.icon, size: 18),
+                label: Text(category.label),
+                visualDensity: VisualDensity.compact,
+              ),
               const Spacer(),
               const Icon(Icons.star_rounded, color: Color(0xFFFBBC04)),
-              Text(' ${service.rating.toStringAsFixed(1)}', style: t.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
-              Text(' (${service.reviewCount} yorum)', style: t.textTheme.bodySmall),
+              Text(
+                ' ${service.rating.toStringAsFixed(1)}',
+                style: t.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              Text(
+                ' (${service.reviewCount} yorum)',
+                style: t.textTheme.bodySmall,
+              ),
             ],
           ),
           const SizedBox(height: 8),
-          Text(service.name, style: t.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
+          Text(
+            service.name,
+            style: t.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
           const SizedBox(height: 4),
           Row(
             children: [
-              Icon(Icons.place_outlined, size: 18, color: t.colorScheme.onSurfaceVariant),
+              Icon(
+                Icons.place_outlined,
+                size: 18,
+                color: t.colorScheme.onSurfaceVariant,
+              ),
               const SizedBox(width: 4),
-              Text('${service.business} · ${service.location}', style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant)),
+              Text(
+                '${service.business} · ${service.location}',
+                style: t.textTheme.bodyMedium?.copyWith(
+                  color: t.colorScheme.onSurfaceVariant,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 16),
           Row(
             children: [
-              _InfoTile(icon: Icons.payments_outlined, label: 'Ücret', value: formatPrice(service.price)),
+              _InfoTile(
+                icon: Icons.payments_outlined,
+                label: 'Ücret',
+                value: formatPrice(service.price),
+              ),
               const SizedBox(width: 12),
-              _InfoTile(icon: Icons.schedule, label: 'Süre', value: formatDuration(service.durationMin)),
+              _InfoTile(
+                icon: Icons.schedule,
+                label: 'Süre',
+                value: formatDuration(service.durationMin),
+              ),
             ],
           ),
           const SizedBox(height: 20),
-          Text('Açıklama', style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+          Text(
+            'Açıklama',
+            style: t.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
           const SizedBox(height: 6),
-          Text(service.description, style: t.textTheme.bodyLarge?.copyWith(height: 1.4)),
+          Text(
+            service.description,
+            style: t.textTheme.bodyLarge?.copyWith(height: 1.4),
+          ),
           const SizedBox(height: 16),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
               for (final f in service.features)
-                Chip(avatar: const Icon(Icons.check, size: 16), label: Text(f), visualDensity: VisualDensity.compact),
+                Chip(
+                  avatar: const Icon(Icons.check, size: 16),
+                  label: Text(f),
+                  visualDensity: VisualDensity.compact,
+                ),
             ],
           ),
         ],
@@ -85,7 +134,9 @@ class ServiceDetailScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
           child: inCart
               ? OutlinedButton.icon(
-                  style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size.fromHeight(52),
+                  ),
                   onPressed: () => Navigator.pushNamed(context, Routes.cart),
                   icon: const Icon(Icons.check_circle),
                   label: const Text('Sepette · Sepete git'),
@@ -95,10 +146,20 @@ class ServiceDetailScreen extends StatelessWidget {
                     cart.add(service);
                     ScaffoldMessenger.of(context)
                       ..hideCurrentSnackBar()
-                      ..showSnackBar(SnackBar(
-                        content: Text('${service.name} randevu sepetine eklendi'),
-                        action: SnackBarAction(label: 'Sepet', onPressed: () => Navigator.pushNamed(context, Routes.cart)),
-                      ));
+                      ..showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            '${service.name} randevu sepetine eklendi',
+                          ),
+                          duration: const Duration(seconds: 2),
+                          persist: false,
+                          action: SnackBarAction(
+                            label: 'Sepet',
+                            onPressed: () =>
+                                Navigator.pushNamed(context, Routes.cart),
+                          ),
+                        ),
+                      );
                   },
                   icon: const Icon(Icons.add_shopping_cart),
                   label: const Text('Randevu sepetine ekle'),
@@ -110,7 +171,11 @@ class ServiceDetailScreen extends StatelessWidget {
 }
 
 class _InfoTile extends StatelessWidget {
-  const _InfoTile({required this.icon, required this.label, required this.value});
+  const _InfoTile({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
   final IconData icon;
   final String label;
   final String value;
@@ -121,7 +186,10 @@ class _InfoTile extends StatelessWidget {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+        ),
         child: Row(
           children: [
             Icon(icon, color: t.colorScheme.primary),
@@ -131,7 +199,12 @@ class _InfoTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(label, style: t.textTheme.bodySmall),
-                  Text(value, style: t.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
+                  Text(
+                    value,
+                    style: t.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
                 ],
               ),
             ),

@@ -25,7 +25,10 @@ class _ServiceListScreenState extends State<ServiceListScreen> {
     final q = _query.trim().toLowerCase();
     return all.where((s) {
       final matchesCategory = _category == null || s.category == _category;
-      final matchesQuery = q.isEmpty || s.name.toLowerCase().contains(q) || s.business.toLowerCase().contains(q);
+      final matchesQuery =
+          q.isEmpty ||
+          s.name.toLowerCase().contains(q) ||
+          s.business.toLowerCase().contains(q);
       return matchesCategory && matchesQuery;
     }).toList();
   }
@@ -34,7 +37,10 @@ class _ServiceListScreenState extends State<ServiceListScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Hizmetler', style: TextStyle(fontWeight: FontWeight.w800)),
+        title: const Text(
+          'Hizmetler',
+          style: TextStyle(fontWeight: FontWeight.w800),
+        ),
         actions: const [CartButton(), SizedBox(width: 4)],
       ),
       body: Column(
@@ -43,7 +49,10 @@ class _ServiceListScreenState extends State<ServiceListScreen> {
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
             child: TextField(
               onChanged: (v) => setState(() => _query = v),
-              decoration: const InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Hizmet veya işletme ara…'),
+              decoration: const InputDecoration(
+                prefixIcon: Icon(Icons.search),
+                hintText: 'Hizmet veya işletme ara…',
+              ),
             ),
           ),
           SizedBox(
@@ -67,7 +76,9 @@ class _ServiceListScreenState extends State<ServiceListScreen> {
                       avatar: Icon(c.icon, size: 18),
                       label: Text(c.label),
                       selected: _category == c.id,
-                      onSelected: (_) => setState(() => _category = _category == c.id ? null : c.id),
+                      onSelected: (_) => setState(
+                        () => _category = _category == c.id ? null : c.id,
+                      ),
                     ),
                   ),
               ],
@@ -77,10 +88,14 @@ class _ServiceListScreenState extends State<ServiceListScreen> {
             child: FutureBuilder<List<Service>>(
               future: _future,
               builder: (context, snapshot) {
-                if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
+                if (!snapshot.hasData) {
+                  return const Center(child: CircularProgressIndicator());
+                }
                 final items = _filter(snapshot.data!);
                 if (items.isEmpty) {
-                  return const Center(child: Text('Aramanıza uygun hizmet bulunamadı.'));
+                  return const Center(
+                    child: Text('Aramanıza uygun hizmet bulunamadı.'),
+                  );
                 }
                 return GridView.builder(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),

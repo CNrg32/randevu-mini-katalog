@@ -20,11 +20,21 @@ class HomeScreen extends StatelessWidget {
           children: [
             Container(
               padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(color: t.colorScheme.primary, borderRadius: BorderRadius.circular(10)),
-              child: const Icon(Icons.event_available, color: Colors.white, size: 20),
+              decoration: BoxDecoration(
+                color: t.colorScheme.primary,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: const Icon(
+                Icons.event_available,
+                color: Colors.white,
+                size: 20,
+              ),
             ),
             const SizedBox(width: 10),
-            const Text('Randevu', style: TextStyle(fontWeight: FontWeight.w800)),
+            const Text(
+              'Randevu',
+              style: TextStyle(fontWeight: FontWeight.w800),
+            ),
           ],
         ),
         actions: const [CartButton(), SizedBox(width: 4)],
@@ -32,15 +42,21 @@ class HomeScreen extends StatelessWidget {
       body: FutureBuilder<List<Service>>(
         future: ServiceRepository.loadServices(),
         builder: (context, snapshot) {
-          if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
-          final popular = [...snapshot.data!]..sort((a, b) => b.rating.compareTo(a.rating));
+          if (!snapshot.hasData) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          final popular = [...snapshot.data!]
+            ..sort((a, b) => b.rating.compareTo(a.rating));
 
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(20),
-                child: Image.asset('assets/images/banner.png', fit: BoxFit.cover),
+                child: Image.asset(
+                  'assets/images/banner.png',
+                  fit: BoxFit.cover,
+                ),
               ),
               const SizedBox(height: 16),
               TextField(
@@ -52,7 +68,12 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 20),
-              Text('Kategoriler', style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+              Text(
+                'Kategoriler',
+                style: t.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
               const SizedBox(height: 10),
               SizedBox(
                 height: 92,
@@ -64,16 +85,26 @@ class HomeScreen extends StatelessWidget {
                     final c = categories[i];
                     return InkWell(
                       borderRadius: BorderRadius.circular(16),
-                      onTap: () => Navigator.pushNamed(context, Routes.services, arguments: c.id),
+                      onTap: () => Navigator.pushNamed(
+                        context,
+                        Routes.services,
+                        arguments: c.id,
+                      ),
                       child: Container(
                         width: 82,
-                        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                        ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             CircleAvatar(
                               backgroundColor: t.colorScheme.primaryContainer,
-                              child: Icon(c.icon, color: t.colorScheme.onPrimaryContainer),
+                              child: Icon(
+                                c.icon,
+                                color: t.colorScheme.onPrimaryContainer,
+                              ),
                             ),
                             const SizedBox(height: 6),
                             Text(c.label, style: t.textTheme.labelMedium),
@@ -88,10 +119,16 @@ class HomeScreen extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: Text('Popüler hizmetler', style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+                    child: Text(
+                      'Popüler hizmetler',
+                      style: t.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
                   ),
                   TextButton(
-                    onPressed: () => Navigator.pushNamed(context, Routes.services),
+                    onPressed: () =>
+                        Navigator.pushNamed(context, Routes.services),
                     child: const Text('Tümünü gör'),
                   ),
                 ],

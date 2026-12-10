@@ -16,5 +16,7 @@ const categories = [
   Category('spa', 'Spa', Icons.spa_outlined),
 ];
 
-Category categoryById(String id) =>
-    categories.firstWhere((c) => c.id == id, orElse: () => const Category('diger', 'Diğer', Icons.storefront));
+Category categoryById(String id) => categories.firstWhere(
+  (c) => c.id == id,
+  orElse: () => const Category('diger', 'Diğer', Icons.storefront),
+);

@@ -12,7 +12,10 @@ class CartButton extends StatelessWidget {
     final count = CartScope.of(context).count;
     return IconButton(
       tooltip: 'Randevu sepeti',
-      onPressed: () => Navigator.pushNamed(context, Routes.cart),
+      onPressed: () {
+        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        Navigator.pushNamed(context, Routes.cart);
+      },
       icon: Badge(
         isLabelVisible: count > 0,
         label: Text('$count'),
